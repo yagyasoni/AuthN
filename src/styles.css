@@ -1,0 +1,69 @@
+/* ====================================================================
+ * THEME — the only file you need to touch to rebrand the app.
+ *
+ * The base tokens come from Halo UI. The @theme block below overrides
+ * them. Change a value here and it lands on every screen, every button,
+ * every error state. There is no second place to look.
+ * ==================================================================== */
+
+@import "@ui-halo/ui/styles.css";
+
+/* The published @ui-halo/ui ships its compiled bundle in dist/ but not its
+ * component source, and its own theme.css @source points at a folder the
+ * package doesn't include. Without this line Tailwind never sees the class
+ * names baked into the components, and Button/Field/Frame/etc. render
+ * unstyled. Point the scanner at the shipped bundle so every component style
+ * is generated. (Consuming the library from a workspace didn't need this,
+ * because the component source was right there; installing from npm does.) */
+@source "../node_modules/@ui-halo/ui/dist";
+
+@source "../";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Uncomment to make the buttons, checkboxes and focus rings your brand. */
+  /* --color-primary: #1d4ed8; */
+  /* --color-primary-hover: #1e40af; */
+  /* --color-primary-loading: #3b62c9; */
+
+  /* The chaos panel. Namespaced so it can't collide with Halo's tokens. */
+  --color-app-chaos: #1a1a18;
+  --color-app-chaos-line: #33332f;
+  --color-app-chaos-ink: #d9d8d2;
+  --color-app-chaos-armed: #d0433a;
+
+  /* Every auth card, one number. */
+  --spacing-auth-card: 26rem;
+}
+
+@layer base {
+  /* A faint dot grid, so the card has something to sit on. */
+  body {
+    background-image: radial-gradient(#e8e7e1 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Spinners keep spinning — a frozen spinner is worse than no spinner. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not([role="status"]) {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-halo-md);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: 0.8125rem;
+  }
+}

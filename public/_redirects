@@ -1,0 +1,7 @@
+# Netlify / Cloudflare Pages SPA fallback.
+#
+# Without this, /verify-email?token=... 404s at the CDN and React never
+# mounts — because the CDN looks for a file called `verify-email` and
+# doesn't find one. Vite's dev server rewrites unknown paths to index.html
+# for you; almost no static host does by default.
+/*  /index.html  200
